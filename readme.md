@@ -10,6 +10,10 @@
 
 <h1>QuantaVania</h1>
 
+[![Play on itch.io](https://img.shields.io/badge/▶_Play_in_browser-itch.io-fa5c5c?style=for-the-badge)](https://ashmitjsg.itch.io/quantavania)
+&nbsp;[![Watch the demo](https://img.shields.io/badge/▶_Watch_demo-YouTube-ff0000?style=for-the-badge)](https://youtu.be/hiG8MVEmIc8)
+&nbsp;[![qcge on PyPI](https://img.shields.io/pypi/v/qcge?label=qcge&style=for-the-badge)](https://pypi.org/project/qcge/)
+
 <p>
  QuantaVania is an action-adventure 2D platformer game with the potential to evolve into an open-world sandbox game in which players can learn quantum computing from the ground up while playing, design their own game level, and share it with others in the quantum community via our web platform, and mine qubits, quantum gates and power-ups. 
 </p>
