@@ -1,0 +1,21 @@
+# QuantaVania - desktop runtime (full features, including the D-Wave QUBO challenge).
+#
+# The web / itch build needs NONE of the quantum stacks below: qcge ships a
+# dependency-free pure-Python circuit backend, and the QUBO challenge falls back
+# to a pure-Python simulated annealer (see code/qubo_challenge.py). Only pygame is
+# common to both.
+
+# Quantum Circuit Game Engine: the circuit grid + pluggable execution backends.
+# The [qiskit] extra pulls in Qiskit 2.x for real statevector simulation on
+# desktop (qiskit 1.x is end-of-life). Browser uses qcge's pure-Python backend.
+qcge[qiskit]>=2.0.2
+
+pygame>=2.6,<3
+
+# --- QUBO / TSP challenge: desktop "dwave" annealing backend ---
+# Omit these to run the QUBO challenge with the built-in pure-Python annealer
+# (the same code path the browser build uses).
+pyqubo>=1.5
+dwave-neal>=0.6
+dwave-system>=1.21
+dimod>=0.12

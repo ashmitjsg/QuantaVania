@@ -1,7 +1,9 @@
 #### IMPORTS
-import pygame, sys 
+
+import pygame
+from core.settings import *
 from pygame.image import load as loadImage
-from settings import *
+
 
 class DialogBox(pygame.sprite.Sprite):
     def __init__(self, width, height, position, display_surface, messages, is_active):
@@ -12,7 +14,7 @@ class DialogBox(pygame.sprite.Sprite):
         self.display_surface = display_surface
         self.messages = messages
         self.current_message_index = 0
-        self.message = self.messages[self.current_message_index]
+        self.message = self.messages[self.current_message_index] if self.messages else ""
         self.message_position = (50, 50)
         self.is_active = is_active
         self.message_color = DIALOG_TEXT_COLOR
@@ -57,7 +59,7 @@ class DialogBox(pygame.sprite.Sprite):
         ## Diplay Dialog Box Navigation Message
         nav_message = "Press ENTER to continue..."
         nav_message_surface = self.font.render(nav_message, False, self.message_color)
-        nav_message_rect = nav_message_surface.get_rect(midbottom = (self.width/2, self.height - 20))
+        nav_message_rect = nav_message_surface.get_rect(midbottom=(self.width / 2, self.height - 20))
         self.image.blit(nav_message_surface, nav_message_rect)
 
         # self.is_active = False

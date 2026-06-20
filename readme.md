@@ -3,7 +3,7 @@
 
 <hr />
 <p align="center"><b>Team Name: </b>SilentRaiders</p>
-<p align="center"><b>Team Members: </b> <a href="https://www.linkedin.com/in/aniket-das-06829b141/" target="_blank">Aniket Das</a>, <a href="https://jaisarita.vercel.app/" target="_blank">Ashmit JaiSarita Gupta</a></p>
+<p align="center"><b>Team Members: </b> <a href="https://www.linkedin.com/in/aniket-das-06829b141/" target="_blank">Aniket Das</a>, <a href="https://ashmitjsg.vercel.app/" target="_blank">Ashmit JaiSarita Gupta</a></p>
 <hr />
 
 <!-- ------------------------------------------------------------------------- -->
@@ -41,41 +41,103 @@ Watch Gameplay on YouTube: https://youtu.be/hiG8MVEmIc8
 
 <!-- ------------------------------------------------------------------------- -->
 
-<h2>Controls</h2>
+<h2>How to Play</h2>
 
-**Player Movement**
-- **Left Arrow key:** Move the player to the left.
-- **Right Arrow key:** Move the player to the right.
-- **Spacebar:** Jump.
+<h3>Overworld (level select)</h3>
 
-**Actions**
-- **Right Mouse Click:** Shoot Qubit Bullet with the state as per the measurement result of the quantum circuit built by the player and also save this state as the player's state.
-- **Left Mouse Click:** Save the player's state as per the measurement result of the quantum circuit built by the player.
+- **← / →** - slide the cursor between level nodes (you can glide past locked nodes to reach your custom levels).
+- **Enter / Space** - enter the selected level (locked story levels won't open).
+- **Q** - open the TSP / QUBO challenge.
+- **B** (or click **+ BUILD**) - open the level builder.
 
-**Building Quantum Circuit**
-- **W, A, S, D Keys:** Move the "Circuit Cursor" in the Quantum Circuit to the place where you want to add a gate in the circuit.
-- **Backspace Key:** Remove the gate present at the Circuit Cursor.
-- **Delete Key:** Clear the Quantum Circuit, i.e., remove all gates from the Quantum Circuit.
-- **X Key:** Add X Gate to the quantum circuit.
-- **Y Key:** Add Y Gate to the quantum circuit.
-- **Z Key:** Add Z Gate to the quantum circuit.
-- **H Key:** Add H Gate to the quantum circuit.
-- **C, R, E Keys:** Press **C Key** to convert the X, Y, Z, or H gates into CX, CY, CZ, and CH gates respectively, and then press **R Key** and **F Key** to the control to qubit above or below respectively.
-- **Q and E Keys:** To convert X, Y, and Z into RX, RY, and RZ gates respectively. **Q Key** decreases the rotation angle by π/8 and **E Key** increases the rotation angle by π/8.
+Story levels (LEVEL 1–5) unlock in order as you clear them. Player-made levels (shown as **LEVEL X**) are always playable.
+
+<h3>In a level</h3>
+
+**Move & survive**
+- **← / →** - move the player. **Spacebar** - jump.
+- **Esc** - leave the level, back to the overworld.
+
+**Build the quantum circuit** (grid, top-left)
+- **W, A, S, D** - move the circuit cursor.
+- **X / Y / Z / H** - place that gate. **Backspace** - remove gate. **Delete** - clear the circuit.
+- **C**, then **R / F** - make a gate controlled (CX/CY/CZ/CH), placing the control above/below.
+- **Q / E** - turn X/Y/Z into RX/RY/RZ; Q rotates −π/8, E rotates +π/8.
+
+**Fight with your qubit state**
+- **M** *(or left-click)* - measure the circuit and store the result as your state.
+- **N** *(or right-click)* - fire a qubit bullet carrying the measured state.
+- Each enemy shows its own state (e.g. `|11⟩`). A bullet **damages** an enemy only when its bits don't overlap the enemy's (dot-product = 0) - e.g. fire **|00⟩** at a **|11⟩** enemy. Matching states *heal* it. Build the circuit so the measurement gives the right counter-state.
+- Note: the crab-with-cannon is a **ShootMonster** (it shoots when you're within range); the green cube is the enemy state you must beat.
+
+<h3>TSP / QUBO challenge (press Q)</h3>
+
+A Travelling-Salesman puzzle solved as a QUBO by simulated annealing.
+- **↑ / ↓** - increase / decrease **R** (the constraint penalty weight). Mouse: the on-screen ▲/▼ buttons.
+- **Enter / Space** (or **Solve**) - run the annealer at the current R.
+- **Esc** (or **GO BACK**) - return to the overworld.
+- Read-out: **Energy** = tour length (lower = better), **Pf** = fraction of valid tours (1.00 = all legal). Goal: tune **R** so **Pf = 1.00** with the lowest **Energy** - that's the shortest valid loop. Too-low R → broken tours; too-high R → feasible but not optimal.
+
+<h3>Level builder (press B)</h3>
+
+- **← / →** - cycle the tile/object to place. Click the menu (bottom-right) to pick a category.
+- **Left-drag** - paint tiles; **middle-drag** - pan the canvas; **right-drag** - erase.
+- **Left-click PLAY** (top-left) - playtest the current map immediately (not saved).
+- **Left-click SAVE** (top-right) - save as a **new** level (next free slot, never overwrites) and return to the overworld, where it appears as a new node.
 
 <!-- ------------------------------------------------------------------------- -->
+<h2>Tech stack & runtimes</h2>
+
+QuantaVania now runs on **two targets from one codebase** - desktop and the browser
+(itch.io) - using the [**qcge** (Quantum Circuit Game Engine)](https://pypi.org/project/qcge/)
+that was extracted from this game and Quantum-Breakout.
+
+Each quantum subsystem has a **dual backend** that auto-selects:
+
+| Subsystem | Desktop | Browser (pygbag/WebAssembly) |
+|-----------|---------|------------------------------|
+| In-level circuit grid (qcge) | real **Qiskit 2.x** statevector | qcge **pure-Python** simulator |
+| TSP / QUBO challenge | **D-Wave** annealing (`pyqubo`+`neal`, or a real QPU with a token) | **pure-Python** simulated annealer |
+
+Qiskit and the D-Wave stack can't run under Pyodide, so the browser build falls back
+to dependency-free pure-Python implementations (and stays numpy-free, which pygbag
+requires). See [WEB_BUILD.md](WEB_BUILD.md).
+
 <h2>Installation Instruction</h2>
 To download and play QuantaVania, follow these steps:
 
-<h3>Quick Instruction</h3>
+<h3>Quick Instruction (desktop)</h3>
+
+Run from the **repository root** (assets resolve relative to the working directory):
 
 ```bash
 git clone https://github.com/your-username/your-repo.git
 cd QuantaVania
-pip install -r requirements.txt
-cd code
-python main.py
+pip install -r requirements.txt    # or:  uv venv && uv pip install -r requirements.txt
+python code/main.py                # or:  uv run python code/main.py
 ```
+
+Run from the repo root (assets resolve relative to the working directory). Controls are in **How to Play** above.
+
+<h3>Browser build (itch.io)</h3>
+
+```bash
+pip install -r requirements-dev.txt   # adds pygbag (or: uv pip install -r requirements-dev.txt)
+bash build_web.sh                     # -> web-build/build/web/  (themed, qcge vendored)
+python make_itch_zip.py               # -> quantavania-itch.zip (index.html at the root)
+```
+
+Upload `quantavania-itch.zip` to itch.io as an **HTML** project, tick *"played in the browser"*, set the viewport to **1280×720**.
+
+**Local preview:** a plain `python -m http.server` will **not** work (no CDN proxy / cross-origin-isolation headers → blank screen). Use pygbag's dev server, then re-apply the theme it strips on each rebuild and hard-refresh:
+
+```bash
+cd web-build && python -m pygbag --port 8000 main.py     # open http://localhost:8000
+# in another terminal, to restore the theme:
+bash patch_index.sh web-build/build/web/index.html
+```
+
+See [WEB_BUILD.md](WEB_BUILD.md) for the full browser pipeline and the WASM constraints.
 
 <h3>Detailed Instruction</h3>
 
@@ -106,18 +168,12 @@ python main.py
      ```bash
      pip install -r requirements.txt
      ```
-6. Navigate to the game code directory:
+6. Run the game from the repository root:
    ```bash
-   cd code
+   python code/main.py
    ```
-7. Run main.py to play the QuantaVania Game:
-   ```bash
-   python main.py
-   ```
-8. Additionally Run qubo_minigame.py to play the QUBO Challenge Level
-   ```bash
-   python qubo_minigame.py
-   ```
+7. The QUBO / TSP challenge is reachable in-game - press **Q** in the overworld
+   (no separate script). To run it standalone for testing: `cd code && python -m quantum.qubo_minigame`.
 <!-- ------------------------------------------------------------------------- -->
 <hr />
 
@@ -161,30 +217,11 @@ We are trying to bridge the gap between the quantum computation industry needs a
 <h2>Current Stage and Future Plans</h2>
 
 <p>
-As of now, the game has been designed as a submission to the Quantum Games Hackathon. We have used Python, PyGame, and Qiskit as the backend for the game. And the levels are limited to 3 pre-designed levels, and a custom level creator for the player to create as many levels as they want and how they want.
+Originally built for the Quantum Games Hackathon, the game has since been rebuilt on top of <a href="https://pypi.org/project/qcge/" target="_blank">qcge</a> (the reusable Quantum Circuit Game Engine extracted from it) and now runs on <b>both desktop and the browser</b> from one codebase. It ships with <b>5 story levels</b> plus an in-game <b>level creator</b> (build and play unlimited custom levels) and the <b>TSP/QUBO challenge</b>. The quantum subsystems are dual-backend: real Qiskit / D-Wave on desktop, pure-Python simulators in the browser (see <b>Tech stack &amp; runtimes</b>).
 </p>
 
 <p>
- We want our game to have endless creative possibilities, similar to games like Terraria and Minecraft. What makes these games great is the freedom of a sandbox and a choose-your-own-adventure type of loose storyline. We plan to create an open-world sandbox-like game where players can mine to collect qubits, quantum gates, and power-ups. We will also change our tech stack from Pygame to C# or C++. Initially, we will be targeting the PC platform.
-</p>
-
-<!-- ------------------------------------------------------------------------- -->
-
-<h2>Business Plans and Game Monetisation</h2>
-
-<p>The ideas that we currently have for monetizing our games are:</p>
-
-- Subscription-based Special Level Themes and skins of players and enemies.
-- For the free tier, he can run the Quantum Circuit by only using the Qiskit Aer Simulator. He can compute times from various quantum computing cloud providers individually.
-- Special tier of weapons, powers, and theme levels for subscribed players.
-- Players can buy different player avatars and gun skins independently from the subscription.
-
-<!-- ------------------------------------------------------------------------- -->
-
-<h2>Startup Plan</h2>
-
-<p>
-We plan to convert our project into a marketable product and start a startup. We will shift our tech stack to C# for procedural level generation and create a game suitable for beginners in quantum computing as well as someone who is advanced in this field and wants to enjoy a professional game based on QC. We will collaborate with various Quantum Computing Cloud Providers to make their free as well as paid simulators & devices available for our players.
+ We want endless creative possibilities, like Terraria or Minecraft - a sandbox with a choose-your-own-adventure storyline where players mine qubits, gates, and power-ups. Next steps: richer per-level concept tutorials, more enemies/algorithms, an "run on a real QPU" mode (via the qcge IBM backend / a D-Wave token), and sharing custom levels with the community.
 </p>
 
 <!-- ------------------------------------------------------------------------- -->
