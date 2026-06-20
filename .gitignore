@@ -1,1 +1,20 @@
 code/__pycache__
+__pycache__/
+*.pyc
+
+# Python envs
+.venv/
+qvenv/
+
+# Generated browser build (artifact, not source) + itch zip
+web-build/
+*-itch.zip
+
+# Desktop QUBO render leftovers (legacy matplotlib output, if any)
+problem.png
+solution.png
+
+# Player-built custom levels: keep only the 5 packaged story levels
+# (level_0..level_4); ignore level_5 and up (single- and multi-digit).
+saved_levels/level_[5-9].qvania
+saved_levels/level_[1-9][0-9].qvania
