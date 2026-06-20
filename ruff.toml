@@ -1,0 +1,30 @@
+# Ruff config for QuantaVania (lint + format).
+#   ruff check code            # lint
+#   ruff check code --fix      # lint + autofix
+#   ruff format code           # format (NOTE: reformats the tab-indented files)
+
+target-version = "py312"
+line-length = 120
+
+# Generated / vendored / data dirs - never lint or format these.
+extend-exclude = [
+    "web-build",
+    ".venv",
+    "qvenv",
+    "saved_levels",
+    "demo",
+]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    "F403",  # `from module import *` - used deliberately for settings/support
+    "F405",  # name may be undefined from star import (same reason)
+    "E501",  # line too long - many original author comments are long
+    "E741",  # ambiguous variable name (l, etc.) in existing code
+    "B008",  # function-call (vector()) in arg default - intentional const default in editor
+]
+
+[format]
+# pygame games conventionally use single quotes for asset paths; keep them.
+quote-style = "preserve"
